@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PromptForge turns a few details into a clear, reusable AI prompt." />
+    <title>PromptForge — Better prompts, faster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="PromptForge home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>PromptForge</span>
+        </a>
+        <span class="beta-badge">Made for better AI chats</span>
+      </nav>
+
+      <section class="hero" id="top">
+        <div>
+          <p class="eyebrow">YOUR AI PROMPT WORKBENCH</p>
+          <h1>Turn a rough idea into a <span>great prompt.</span></h1>
+          <p class="hero-copy">Give PromptForge a little context. It gives you a clear prompt you can use in ChatGPT, Claude, Gemini, or another AI tool.</p>
+        </div>
+        <div class="hero-orb" aria-hidden="true"><span>✦</span></div>
+      </section>
+
+      <section class="workspace" aria-label="Prompt builder">
+        <form class="builder-card" id="prompt-form">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">STEP 1</p>
+              <h2>Tell us what you need</h2>
+            </div>
+            <button class="text-button" id="reset-form" type="button">Reset</button>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Type of task</span>
+              <select id="task" name="task">
+                <option value="writing">Writing</option>
+                <option value="learning">Learning</option>
+                <option value="coding">Coding</option>
+                <option value="planning">Planning</option>
+                <option value="research">Research</option>
+                <option value="creative">Creative work</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Output format</span>
+              <select id="format" name="format">
+                <option value="a clear step-by-step answer">Step-by-step answer</option>
+                <option value="a concise bullet list">Bullet list</option>
+                <option value="a polished draft">Polished draft</option>
+                <option value="a detailed plan with milestones">Detailed plan</option>
+                <option value="working code with explanations">Working code</option>
+              </select>
+            </label>
+
+            <label class="full-width">
+              <span>What do you want to achieve?</span>
+              <input id="goal" name="goal" type="text" placeholder="Example: prepare for my first Python interview" required maxlength="180" />
+            </label>
+
+            <label>
+              <span>Who is it for?</span>
+              <input id="audience" name="audience" type="text" placeholder="Example: a complete beginner" maxlength="120" />
+            </label>
+
+            <label>
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="friendly and encouraging">Friendly</option>
+                <option value="professional and direct">Professional</option>
+                <option value="simple and beginner-friendly">Simple</option>
+                <option value="creative and energetic">Creative</option>
+                <option value="strict and concise">Concise</option>
+              </select>
+            </label>
+
+            <label class="full-width">
+              <span>Extra context <em>(optional)</em></span>
+              <textarea id="context" name="context" rows="4" placeholder="Add important details, limits, examples, or things the AI should avoid."></textarea>
+            </label>
+          </div>
+
+          <button class="primary-button" type="submit">
+            <span aria-hidden="true">✦</span> Forge my prompt
+          </button>
+        </form>
+
+        <section class="result-card" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">STEP 2</p>
+              <h2>Your ready-to-use prompt</h2>
+            </div>
+            <span class="status" id="prompt-status">Waiting for an idea</span>
+          </div>
+
+          <div class="prompt-output" id="prompt-output" tabindex="0">
+            <p class="placeholder">Your finished prompt will appear here. Try writing a goal on the left, then press <strong>Forge my prompt</strong>.</p>
+          </div>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="copy-prompt" type="button" disabled>Copy prompt</button>
+            <button class="ghost-button" id="save-prompt" type="button" disabled>Save to library</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="tips" aria-label="Prompt tips">
+        <article>
+          <span class="tip-number">01</span>
+          <h3>Give context</h3>
+          <p>Tell the AI what you already know and any limits you have.</p>
+        </article>
+        <article>
+          <span class="tip-number">02</span>
+          <h3>Ask for a format</h3>
+          <p>Specify whether you want steps, a table, code, or a draft.</p>
+        </article>
+        <article>
+          <span class="tip-number">03</span>
+          <h3>Improve the result</h3>
+          <p>Ask follow-up questions instead of starting over from scratch.</p>
+        </article>
+      </section>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2 id="library-title">Saved prompts</h2>
+          </div>
+          <span class="saved-count" id="saved-count">0 saved</span>
+        </div>
+        <div class="saved-prompts" id="saved-prompts">
+          <p class="empty-state">Nothing saved yet. Forge a prompt you love and save it here.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>Built with HTML, CSS, and JavaScript · Your prompts stay in your browser.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
